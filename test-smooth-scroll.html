@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smooth Scrolling Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        #section1 {
+            background: #667eea;
+            color: white;
+        }
+
+        #section2 {
+            background: #764ba2;
+            color: white;
+        }
+
+        #section3 {
+            background: #f093fb;
+            color: white;
+        }
+
+        #section4 {
+            background: #4facfe;
+            color: white;
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+        }
+
+        .status.active {
+            background: #4ade80;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a onclick="scrollTo1()">Section 1</a>
+        <a onclick="scrollTo2()">Section 2</a>
+        <a onclick="scrollTo3()">Section 3</a>
+        <a onclick="scrollTo4()">Section 4</a>
+    </nav>
+
+    <div class="status" id="status">Lenis: Loading...</div>
+
+    <div id="section1" class="section">Section 1</div>
+    <div id="section2" class="section">Section 2</div>
+    <div id="section3" class="section">Section 3</div>
+    <div id="section4" class="section">Section 4</div>
+
+    <script type="module">
+        import Lenis from 'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.mjs'
+
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+
+        window.lenis = lenis
+
+        document.getElementById('status').textContent = 'Lenis: Active ✓'
+        document.getElementById('status').classList.add('active')
+
+        window.scrollTo1 = () => lenis.scrollTo('#section1')
+        window.scrollTo2 = () => lenis.scrollTo('#section2')
+        window.scrollTo3 = () => lenis.scrollTo('#section3')
+        window.scrollTo4 = () => lenis.scrollTo('#section4')
+    </script>
+</body>
+
+</html>

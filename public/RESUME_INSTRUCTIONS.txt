@@ -1,0 +1,16 @@
+RESUME SETUP INSTRUCTIONS
+=========================
+
+To add your resume to the portfolio website:
+
+1. Save your resume as a PDF file
+2. Rename it to: resume.pdf
+3. Place it in this folder (public/)
+4. Delete this RESUME_INSTRUCTIONS.txt file
+
+The resume link in the navbar will automatically download your PDF when clicked.
+
+File location: public/resume.pdf
+Download name: Omprakash_Resume.pdf
+
+Note: The file MUST be named exactly "resume.pdf" (all lowercase)
